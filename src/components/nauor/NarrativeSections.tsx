@@ -141,41 +141,49 @@ export function ProblemSection() {
   )
 }
 
-export function AboutPillarsSection() {
+export function PillarsDeepSection() {
   return (
-    <section id="sobre" className="relative overflow-hidden bg-white py-24 lg:py-32">
+    <section id="pilares" className="scroll-mt-20 relative overflow-hidden bg-white py-20 lg:py-28">
       <div className="technical-grid-light absolute inset-0 opacity-40" />
       <div className="section-shell relative">
         <div className="reveal max-w-3xl">
-          <p className="eyebrow-line">QUEM É A NAUOR</p>
-          <h2 className="section-title mt-6 text-[#17211C]">
-            Da complexidade <span className="text-[#2E9E6B]">à direção.</span>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-9 bg-[#0E8A58]" />
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#0E8A58]">
+              NOSSOS PILARES
+            </p>
+          </div>
+          <h2 className="section-title mt-5 text-[#141C18]">
+            Os três fundamentos que guiam cada solução.
           </h2>
-          <p className="section-copy mt-6">
-            Estruturamos processos, conectamos informações e aplicamos tecnologia para transformar
-            desafios em caminhos claros e sustentáveis.
+          <p className="section-copy mt-5">
+            Estrutura metodológica, controle de governança e inovação tecnológica combinadas para
+            entregar resultados mensuráveis.
           </p>
         </div>
 
-        <div id="pilares" className="scroll-mt-24 mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {pillarCards.map(({ icon: Icon, title, short, description, items }, index) => (
             <article
               key={title}
-              className="pillar-card reveal group relative overflow-hidden rounded-3xl border border-[#DDE5E0] bg-[#F8FAF8] p-8 transition duration-300 hover:-translate-y-1 hover:border-[#2E9E6B]/60 hover:bg-white hover:shadow-[0_24px_60px_rgba(6,40,30,0.12)]"
+              className="pillar-card reveal group relative overflow-hidden rounded-3xl border border-[#DDE5E0] bg-[#F8FAF8] p-8 transition duration-300 hover:-translate-y-1 hover:border-[#0E8A58]/60 hover:bg-white hover:shadow-[0_24px_60px_rgba(6,40,30,0.09)]"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#2E9E6B] transition-transform duration-300 group-hover:scale-x-100" />
-              <div className="grid h-16 w-16 place-items-center rounded-full border border-[#2E9E6B]/30 bg-white text-[#176B48] shadow-sm">
+              <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#0E8A58] transition-transform duration-300 group-hover:scale-x-100" />
+              <div className="grid h-16 w-16 place-items-center rounded-2xl border border-[#0E8A58]/25 bg-white text-[#0E8A58] shadow-sm">
                 <Icon className="h-8 w-8 stroke-[1.4]" />
               </div>
-              <h3 className="mt-7 text-sm font-bold tracking-[0.18em] text-[#17211C]">{title}</h3>
-              <p className="mt-3 font-semibold text-[#2E9E6B]">{short}</p>
-              <p className="mt-4 text-sm leading-relaxed text-[#5C6B63]">{description}</p>
+              <h3 className="mt-7 text-xs font-bold tracking-[0.2em] text-[#141C18]">{title}</h3>
+              <p className="mt-2.5 font-semibold text-[#0E8A58]">{short}</p>
+              <p className="mt-3.5 text-sm leading-relaxed text-[#556960]">{description}</p>
               <ul className="mt-6 space-y-3 border-t border-[#DFE6E2] pt-5">
                 {items.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm text-[#425149]">
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-xs font-medium text-[#384a41]"
+                  >
                     <span className="grid h-5 w-5 place-items-center rounded-full bg-[#E5F5ED]">
-                      <Check className="h-3 w-3 text-[#2E9E6B]" />
+                      <Check className="h-3 w-3 text-[#0E8A58]" />
                     </span>
                     {item}
                   </li>
@@ -186,8 +194,8 @@ export function AboutPillarsSection() {
         </div>
 
         <div className="reveal mt-20 border-y border-[#DDE5E0] py-12 text-center">
-          <p className="mx-auto max-w-5xl text-balance text-[clamp(2rem,4vw,4rem)] font-bold leading-[1.12] tracking-[-0.04em] text-[#17211C]">
-            A NAUOR parte do <span className="text-[#2E9E6B]">processo real</span> antes de partir
+          <p className="mx-auto max-w-5xl text-balance text-[clamp(1.9rem,3.8vw,3.6rem)] font-bold leading-[1.14] tracking-[-0.035em] text-[#141C18]">
+            A NAUOR parte do <span className="text-[#0E8A58]">processo real</span> antes de partir
             da tela.
           </p>
         </div>
@@ -195,6 +203,8 @@ export function AboutPillarsSection() {
     </section>
   )
 }
+
+export { PillarsDeepSection as AboutPillarsSection }
 
 export function BrandMeaningSection() {
   return (
@@ -252,31 +262,37 @@ export function SymbolSection() {
   const steps = ['ESTRUTURA', 'ORGANIZAÇÃO', 'INTELIGÊNCIA', 'DECISÃO', 'AÇÃO']
 
   return (
-    <section id="simbolo" className="section-dark relative overflow-hidden">
+    <section id="simbolo" className="section-dark relative overflow-hidden bg-[#031d16]">
+      <div className="hero-sky absolute inset-0 opacity-80" />
       <div className="technical-grid absolute inset-0 opacity-20" />
-      <div className="absolute left-1/2 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2E9E6B]/10 blur-[100px]" />
+      <div className="absolute left-1/2 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0E8A58]/15 blur-[120px]" />
       <div className="section-shell relative">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="reveal order-2 lg:order-1">
-            <p className="eyebrow text-[#7EE0B8]">O SÍMBOLO</p>
-            <h2 className="mt-5 text-[clamp(2.8rem,6vw,6rem)] font-bold leading-none tracking-[-0.05em] text-white">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-9 bg-[#42D392]" />
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#42D392]">
+                O SÍMBOLO
+              </p>
+            </div>
+            <h2 className="mt-5 text-[clamp(2.6rem,5.5vw,5.5rem)] font-bold leading-none tracking-[-0.05em] text-white">
               04 — CONTROLE
             </h2>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#B9CFC5]">
+            <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-[#A4C2B4]">
               Os quatro elementos externos representam estrutura, organização e controle; o losango
               central representa inteligência, precisão e direção.
             </p>
-            <p className="mt-7 max-w-xl text-2xl font-semibold leading-snug text-white">
+            <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-white">
               O símbolo materializa a forma como a NAUOR pensa.
             </p>
           </div>
 
           <div className="reveal relative order-1 mx-auto grid aspect-square w-full max-w-[500px] place-items-center lg:order-2">
-            <span className="absolute inset-[10%] rounded-full border border-[#7EE0B8]/10" />
-            <span className="absolute inset-[20%] rounded-full border border-[#7EE0B8]/15" />
+            <span className="absolute inset-[10%] rounded-full border border-[#42D392]/15" />
+            <span className="absolute inset-[20%] rounded-full border border-[#42D392]/20" />
             <img
               src={nauorSymbol}
-              alt="Símbolo NAUOR em destaque"
+              alt="Símbolo oficial NAUOR"
               className="symbol-sequence relative z-10 h-[78%] w-[78%] object-contain"
             />
           </div>
@@ -285,10 +301,10 @@ export function SymbolSection() {
         <div className="reveal mt-16 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-10">
           {steps.map((step, index) => (
             <div key={step} className="flex items-center gap-3">
-              <span className="rounded-full border border-[#7EE0B8]/25 bg-white/[0.035] px-4 py-2.5 text-[10px] font-semibold tracking-[0.14em] text-white">
+              <span className="rounded-full border border-[#42D392]/30 bg-white/[0.04] px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-white">
                 {step}
               </span>
-              {index < steps.length - 1 && <span className="text-[#7EE0B8]">→</span>}
+              {index < steps.length - 1 && <span className="text-[#42D392]">→</span>}
             </div>
           ))}
         </div>

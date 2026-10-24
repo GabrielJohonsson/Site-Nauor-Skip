@@ -101,17 +101,23 @@ export function ErpSection() {
   ]
 
   return (
-    <section id="erp" className="relative overflow-hidden bg-white py-24 lg:py-32">
+    <section id="erp" className="relative overflow-hidden bg-white py-20 lg:py-28">
       <div className="section-shell">
-        <div className="overflow-hidden rounded-[2rem] bg-[#06281E] shadow-[0_30px_90px_rgba(6,40,30,0.18)]">
+        <div className="overflow-hidden rounded-[2.5rem] bg-[#031d16] shadow-[0_30px_90px_rgba(3,29,22,0.22)]">
+          <div className="hero-sky absolute inset-0 opacity-70" />
           <div className="relative grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:p-16">
             <div className="technical-grid absolute inset-0 opacity-15" />
             <div className="reveal relative z-10">
-              <p className="eyebrow text-[#7EE0B8]">ERP DE SERVIÇOS</p>
-              <h2 className="mt-6 max-w-3xl text-[clamp(2.1rem,4vw,3.7rem)] font-bold leading-[1.12] tracking-[-0.04em] text-white">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-9 bg-[#42D392]" />
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#42D392]">
+                  ERP DE SERVIÇOS
+                </p>
+              </div>
+              <h2 className="mt-5 max-w-3xl text-[clamp(2.1rem,3.8vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.04em] text-white">
                 Um ERP para entrar na operação sem transformar a implantação em outro projeto.
               </h2>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#B9CFC5]">
+              <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[#A4C2B4]">
                 Simplicidade, baixo atrito, previsibilidade, facilidade para começar.
               </p>
               <button
@@ -131,10 +137,10 @@ export function ErpSection() {
                   key={label}
                   className={`rounded-2xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur ${index === features.length - 1 ? 'col-span-2' : ''}`}
                 >
-                  <p className="text-2xl font-bold tracking-[-0.04em] text-[#7EE0B8] sm:text-3xl">
+                  <p className="text-2xl font-bold tracking-[-0.04em] text-[#42D392] sm:text-3xl">
                     {value}
                   </p>
-                  <p className="mt-2 text-sm text-[#B9CFC5]">{label}</p>
+                  <p className="mt-1.5 text-xs text-[#A4C2B4]">{label}</p>
                 </div>
               ))}
             </div>

@@ -88,26 +88,33 @@ export function FinalCallSection() {
   return (
     <section
       id="chamada"
-      className="relative overflow-hidden bg-[#0A382A] py-24 text-center lg:py-32"
+      className="relative overflow-hidden bg-[#031d16] py-20 text-center lg:py-28"
     >
+      <div className="hero-sky absolute inset-0 opacity-80" />
       <div className="technical-grid absolute inset-0 opacity-20" />
-      <div className="absolute left-1/2 top-full h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2E9E6B]/20 blur-[120px]" />
+      <div className="absolute left-1/2 top-full h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0E8A58]/20 blur-[120px]" />
       <div className="reveal relative mx-auto max-w-4xl px-5 sm:px-8">
-        <p className="eyebrow justify-center text-[#7EE0B8]">PRÓXIMO PASSO</p>
-        <h2 className="mt-7 text-balance text-[clamp(2.4rem,5vw,4.8rem)] font-bold leading-[1.05] tracking-[-0.05em] text-white">
+        <div className="flex items-center justify-center gap-3">
+          <span className="h-px w-9 bg-[#42D392]" />
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#42D392]">
+            PRÓXIMO PASSO
+          </p>
+          <span className="h-px w-9 bg-[#42D392]" />
+        </div>
+        <h2 className="mt-6 text-balance text-[clamp(2.3rem,4.5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.045em] text-white">
           Sua operação mostra o que você precisa saber?
         </h2>
-        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-[#B9CFC5]">
+        <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-[#A4C2B4]">
           A NAUOR transforma processos, informações e tecnologia em clareza, controle e direção.
         </p>
         <button
           type="button"
           onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}
-          className="primary-cta mx-auto mt-9"
+          className="primary-cta mx-auto mt-8"
         >
           Falar com a NAUOR <span>→</span>
         </button>
-        <p className="mt-12 text-lg font-semibold text-white/90">
+        <p className="mt-10 text-[16px] font-semibold text-white/90">
           Agora eu sei o que está acontecendo e sei o que preciso fazer.
         </p>
       </div>
@@ -217,7 +224,7 @@ export function ContactSection() {
             </span>
             contato@naurflow.com.br
           </a>
-          <div className="mt-12 hidden w-fit rounded-3xl bg-[#06281E] px-10 py-8 sm:block">
+          <div className="mt-12 hidden w-fit rounded-3xl bg-[#031d16] px-8 py-8 shadow-xl sm:block">
             <BrandLogo orientation="vertical" showTagline />
           </div>
         </div>

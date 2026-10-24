@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Hero } from '@/components/nauor/Hero'
+import { BenefitsStrip } from '@/components/nauor/BenefitsStrip'
+import { AboutNauorSection } from '@/components/nauor/AboutNauorSection'
 import { Transformation } from '@/components/nauor/Transformation'
 import {
   AboutPillarsSection,
@@ -37,7 +39,16 @@ export default function Index() {
 
   return (
     <>
+      {/* 1ª dobra: Hero idêntico à imagem de referência */}
       <Hero />
+
+      {/* 2ª dobra: Faixa de 5 benefícios conforme imagem de referência */}
+      <BenefitsStrip />
+
+      {/* 3ª dobra: Seção Sobre a NAUOR idêntica à referência visual */}
+      <AboutNauorSection />
+
+      {/* Restante das seções narrativas e soluções aprovadas */}
       <Transformation />
       <ProblemSection />
       <AboutPillarsSection />

@@ -153,7 +153,7 @@ export function Navigation() {
         <button
           type="button"
           onClick={() => navigate('#contato')}
-          className="group hidden items-center gap-3 rounded-full border border-white/65 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#2E9E6B] hover:bg-[#2E9E6B] lg:flex"
+          className="group hidden items-center gap-2 rounded-full border border-white/70 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:border-[#42D392] hover:bg-white/10 lg:flex"
         >
           Falar com a NAUOR
           <span className="transition-transform group-hover:translate-x-1">→</span>
