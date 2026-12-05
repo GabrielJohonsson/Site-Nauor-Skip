@@ -135,6 +135,49 @@
   background-color: #0b2f27;
 }
 
+/* Separadores neutros da faixa metodológica: regras por breakpoint,
+   nunca inline, para acompanhar o nº de colunas do grid */
+.method-cell {
+  border-bottom: 1px solid rgba(116, 215, 183, 0.14);
+}
+
+/* 2 colunas no mobile: separador vertical só entre as colunas,
+   horizontal só entre as 3 linhas (nunca na última) */
+.method-cell:nth-child(odd) {
+  border-right: 1px solid rgba(116, 215, 183, 0.14);
+}
+
+.method-cell:nth-child(n + 5) {
+  border-bottom: none;
+}
+
+/* 3 colunas a partir de sm: 2 linhas */
+@media (min-width: 640px) {
+  .method-cell {
+    border-bottom: 1px solid rgba(116, 215, 183, 0.14);
+    border-right: 1px solid rgba(116, 215, 183, 0.14);
+  }
+
+  .method-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .method-cell:nth-child(n + 4) {
+    border-bottom: none;
+  }
+}
+
+/* 6 colunas a partir de lg: 1 linha só */
+@media (min-width: 1024px) {
+  .method-cell {
+    border-bottom: none;
+  }
+
+  .method-cell:nth-child(6n) {
+    border-right: none;
+  }
+}
+
 /* Cards do fluxo estrutural e da faixa metodológica */
 .hero-flow-card[data-variant='in'] {
   background: rgba(8, 101, 78, 0.18);

@@ -92,6 +92,7 @@ export function StructuralFlow() {
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
         viewBox="0 0 620 530"
+        preserveAspectRatio="none"
         fill="none"
         aria-hidden="true"
       >
@@ -114,26 +115,29 @@ export function StructuralFlow() {
         ))}
       </div>
 
-      {/* Núcleo NAUOR */}
-      <div
-        className="hero-flow-card hero-flow-enter absolute left-1/2 top-1/2 w-[34%] min-w-[150px] -translate-x-1/2 -translate-y-1/2 rounded-[30px] border px-3 py-4 text-center sm:w-[32%]"
-        style={{
-          animationDelay: '680ms',
-          background: 'rgba(8,101,78,0.14)',
-          borderColor: 'rgba(116,215,183,0.35)',
-        }}
-      >
-        <img
-          src={nauorSymbol}
-          alt="Símbolo oficial NAUOR"
-          className="mx-auto w-[70%] max-w-[145px] object-contain"
-        />
-        <small
-          className="mt-2.5 block text-[8.5px] font-extrabold tracking-[0.18em]"
-          style={{ color: '#D6E1DD' }}
+      {/* Núcleo NAUOR — o wrapper só posiciona; a animação fica no card interno
+          para não sobrescrever o translate de centralização do wrapper */}
+      <div className="absolute left-1/2 top-1/2 w-[34%] min-w-[150px] -translate-x-1/2 -translate-y-1/2 sm:w-[32%]">
+        <div
+          className="hero-flow-card hero-flow-enter rounded-[30px] border px-3 py-4 text-center"
+          style={{
+            animationDelay: '680ms',
+            background: 'rgba(8,101,78,0.14)',
+            borderColor: 'rgba(116,215,183,0.35)',
+          }}
         >
-          NÚCLEO DE DECISÃO
-        </small>
+          <img
+            src={nauorSymbol}
+            alt="Símbolo oficial NAUOR"
+            className="mx-auto w-[70%] max-w-[145px] object-contain"
+          />
+          <small
+            className="mt-2.5 block text-[8.5px] font-extrabold tracking-[0.18em]"
+            style={{ color: '#D6E1DD' }}
+          >
+            NÚCLEO DE DECISÃO
+          </small>
+        </div>
       </div>
 
       {/* Coluna de resultados */}

@@ -15,7 +15,7 @@ export function MethodRibbon() {
   return (
     <div className="relative z-10 mx-auto -mt-2 max-w-[1460px] px-5 pb-[42px] sm:px-8 lg:px-10">
       <div
-        className="grid grid-cols-2 rounded-[20px] border sm:grid-cols-3 lg:grid-cols-6"
+        className="grid grid-cols-2 overflow-hidden rounded-[20px] border sm:grid-cols-3 lg:grid-cols-6"
         style={{
           background: 'rgba(8,101,78,0.18)',
           borderColor: 'rgba(116,215,183,0.4)',
@@ -24,14 +24,8 @@ export function MethodRibbon() {
         {steps.map((step, index) => (
           <div
             key={step.number}
-            className="hero-flow-enter rounded-[14px] p-5"
-            style={{
-              animationDelay: `${1000 + index * 90}ms`,
-              borderRight:
-                index < steps.length - 1 ? '1px solid rgba(116,215,183,0.14)' : undefined,
-              borderBottom:
-                index < steps.length - 2 ? '1px solid rgba(116,215,183,0.14)' : undefined,
-            }}
+            className="method-cell hero-flow-enter p-5"
+            style={{ animationDelay: `${1000 + index * 90}ms` }}
           >
             <span className="text-[13px] font-extrabold" style={{ color: '#74D7B7' }}>
               {step.number}
