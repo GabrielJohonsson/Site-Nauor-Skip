@@ -132,7 +132,37 @@
 }
 
 .hero-section {
-  background-color: #04160f;
+  background-color: #0b2f27;
+}
+
+/* Cards do fluxo estrutural e da faixa metodológica */
+.hero-flow-card[data-variant='in'] {
+  background: rgba(8, 101, 78, 0.18);
+  border: 1px solid rgba(116, 215, 183, 0.55);
+  color: #ffffff;
+}
+
+.hero-flow-card[data-variant='out'] {
+  background: rgba(8, 101, 78, 0.42);
+  border: 1px solid rgba(116, 215, 183, 0.65);
+  color: #ffffff;
+}
+
+/* Entrada discreta dos cards: fade + leve deslocamento, uma vez */
+.hero-flow-enter {
+  opacity: 0;
+  animation: flow-card-in 900ms cubic-bezier(0.22, 0.68, 0.3, 1) forwards;
+}
+
+@keyframes flow-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Céu profundo e controlado: brilho contido, sem competir com o texto */
@@ -418,20 +448,15 @@
 }
 
 @media (max-width: 640px) {
-  .hero-trails {
-    transform: scale(1.1) translateX(-2%);
+  /* Fluxo estrutural simplificado no mobile: conexões tênues, cards preservados */
+  .hero-flow-card[data-variant='in'],
+  .hero-flow-card[data-variant='out'] {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
   }
 
-  .symbol-glow {
-    left: 61%;
-    top: 48%;
-    width: 210px;
-    height: 210px;
-  }
-
-  /* menos cubos no mobile: cena respira, não cobre o texto */
-  .complexity-cube:nth-of-type(n + 7) {
-    display: none;
+  .hero-flow-card {
+    border-radius: 12px;
   }
 
   .section-light,
@@ -461,9 +486,14 @@
     transform: none;
   }
 
-  /* Cena do hero estática: sem deriva, sem partículas, sem rotação/halo */
-  .symbol-hero-glow,
-  .symbol-hero-glow img {
+  /* Cena do hero estática: sem pontos nas conexões, sem entrada de cards */
+  .hero-flow-enter,
+  [data-reduced] .hero-flow-enter {
     animation: none !important;
+    opacity: 1 !important;
+  }
+
+  [data-reduced] .hero-flow-card {
+    opacity: 1 !important;
   }
 }

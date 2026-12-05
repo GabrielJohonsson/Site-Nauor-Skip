@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 const links = [
   { label: 'Soluções', href: '#solucoes', id: 'solucoes' },
   { label: 'Como pensamos', href: '#metodo', id: 'metodo' },
-  { label: 'Pilares', href: '#pilares', id: 'pilares' },
   { label: 'Sobre a NAUOR', href: '#sobre', id: 'sobre' },
   { label: 'Conteúdos', href: '#conteudos', id: 'conteudos' },
   { label: 'Contato', href: '#contato', id: 'contato' },
@@ -81,7 +80,7 @@ export function Navigation() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled || forceSolid
-          ? 'border-b border-white/10 bg-[#06281E]/95 shadow-[0_10px_40px_rgba(4,31,23,0.2)] backdrop-blur-xl'
+          ? 'border-b border-white/10 bg-[#0B2F27]/95 shadow-[0_10px_40px_rgba(4,31,23,0.2)] backdrop-blur-xl'
           : 'bg-transparent',
       )}
     >
@@ -153,7 +152,11 @@ export function Navigation() {
         <button
           type="button"
           onClick={() => navigate('#contato')}
-          className="group hidden items-center gap-2 rounded-full border border-white/70 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:border-[#42D392] hover:bg-white/10 lg:flex"
+          className="group hidden items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:brightness-110 lg:flex"
+          style={{
+            background: 'linear-gradient(135deg, #289172, #08654E)',
+            boxShadow: '0 6px 18px rgba(8,101,78,0.35)',
+          }}
         >
           Falar com a NAUOR
           <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -254,7 +257,8 @@ export function Navigation() {
           <button
             type="button"
             onClick={() => navigate('#contato')}
-            className="mt-8 flex items-center justify-between rounded-full bg-[#2E9E6B] px-6 py-4 font-semibold text-white"
+            className="mt-8 flex items-center justify-between rounded-full px-6 py-4 font-semibold text-white transition hover:brightness-110"
+            style={{ background: 'linear-gradient(135deg, #289172, #08654E)' }}
           >
             Falar com a NAUOR <span>→</span>
           </button>
