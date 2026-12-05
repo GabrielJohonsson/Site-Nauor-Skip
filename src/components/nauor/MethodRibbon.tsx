@@ -9,11 +9,11 @@ const steps = [
 
 /**
  * Faixa metodológica: 6 etapas em grid com separadores verticais discretos,
- * integrada ao universo visual do hero (verde profundo, sem bloco branco).
+ * renderizada dentro da seção do hero (verde profundo), sem bloco branco.
  */
 export function MethodRibbon() {
   return (
-    <div className="relative z-10 mx-auto -mt-2 max-w-[1460px] px-5 pb-[42px] sm:px-8 lg:px-10">
+    <div className="relative z-10 mx-auto max-w-[1460px] px-5 pb-[45px] sm:px-8 lg:px-10">
       <div
         className="grid grid-cols-2 overflow-hidden rounded-[20px] border sm:grid-cols-3 lg:grid-cols-6"
         style={{

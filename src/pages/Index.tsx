@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Hero } from '@/components/nauor/Hero'
-import { MethodRibbon } from '@/components/nauor/MethodRibbon'
 import { BenefitsStrip } from '@/components/nauor/BenefitsStrip'
 import { AboutNauorSection } from '@/components/nauor/AboutNauorSection'
 import { Transformation } from '@/components/nauor/Transformation'
@@ -42,7 +41,6 @@ export default function Index() {
     <>
       {/* 1ª dobra: Hero + fluxo estrutural (fonte de valores: NAUOR_Hero_Referencia) */}
       <Hero />
-      <MethodRibbon />
 
       {/* Faixa de 5 benefícios */}
       <BenefitsStrip />

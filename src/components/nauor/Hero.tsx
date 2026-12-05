@@ -1,4 +1,5 @@
 import { StructuralFlow } from './StructuralFlow'
+import { MethodRibbon } from './MethodRibbon'
 
 function scrollTo(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -79,6 +80,9 @@ export function Hero() {
           <StructuralFlow />
         </div>
       </div>
+
+      {/* Faixa metodológica dentro do bloco verde-escuro: borda inferior alinhada ao limite da seção */}
+      <MethodRibbon />
     </section>
   )
 }
