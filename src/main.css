@@ -132,30 +132,31 @@
 }
 
 .hero-section {
-  background-color: #06281e;
+  background-color: #04160f;
 }
 
+/* Céu profundo e controlado: brilho contido, sem competir com o texto */
 .hero-sky {
   background:
     radial-gradient(
-      ellipse 70% 50% at 85% 58%,
-      rgba(255, 248, 220, 0.28) 0%,
-      rgba(200, 240, 215, 0.12) 30%,
-      transparent 68%
+      ellipse 60% 42% at 85% 60%,
+      rgba(255, 248, 220, 0.14) 0%,
+      rgba(200, 240, 215, 0.06) 30%,
+      transparent 66%
     ),
-    radial-gradient(circle at 55% 48%, rgba(46, 175, 120, 0.22) 0%, transparent 55%),
-    linear-gradient(180deg, #021a14 0%, #04261d 42%, #083428 75%, #031b15 100%);
+    radial-gradient(circle at 55% 48%, rgba(46, 175, 120, 0.13) 0%, transparent 52%),
+    linear-gradient(180deg, #010f0a 0%, #03180f 40%, #052018 72%, #02120c 100%);
 }
 
 .hero-sun {
   background: radial-gradient(
     circle at center,
-    rgba(255, 252, 230, 0.75) 0%,
-    rgba(255, 235, 170, 0.42) 20%,
-    rgba(168, 235, 198, 0.18) 45%,
-    transparent 72%
+    rgba(255, 252, 230, 0.42) 0%,
+    rgba(255, 235, 170, 0.2) 22%,
+    rgba(168, 235, 198, 0.08) 45%,
+    transparent 70%
   );
-  filter: blur(12px);
+  filter: blur(18px);
 }
 
 .technical-grid {
@@ -211,16 +212,26 @@
   transform: translateY(0);
 }
 
+/* Cubo fosco: superfícies escuras, sem brilho de vidro; única aresta iluminada em verde menta */
 .complexity-cube {
   position: absolute;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: linear-gradient(135deg, #e6ede8 0%, #8ca196 35%, #183e30 65%, #051912 100%);
-  box-shadow:
-    6px 10px 22px rgba(0, 0, 0, 0.55),
-    inset 1px 1px 3px rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(127, 230, 186, 0.16);
+  background: linear-gradient(135deg, #12281f 0%, #0a1c15 55%, #05130d 100%);
+  box-shadow: 5px 8px 16px rgba(0, 0, 0, 0.45);
   transform: rotate(32deg) skew(-2deg, -2deg);
-  animation: cube-float 7s ease-in-out infinite alternate;
+}
+
+/* Aresta iluminada verde menta (lado superior esquerdo, como luz direcional) */
+.complexity-cube::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-top: 1.5px solid rgba(143, 240, 196, 0.85);
+  border-left: 1.5px solid rgba(143, 240, 196, 0.55);
+  border-right: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
 }
 
 .trail-path {
@@ -238,9 +249,35 @@
   stroke-width: 1;
 }
 
+/* Símbolo: halo suave e rotação quase imperceptível */
 .symbol-hero-glow {
-  filter: drop-shadow(0 0 45px rgba(46, 200, 130, 0.45)) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.6));
-  animation: glow-breathe 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 34px rgba(46, 200, 130, 0.28)) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+  animation: symbol-halo-breathe 7s ease-in-out infinite;
+}
+
+.symbol-hero-glow img {
+  animation: symbol-slow-rotate 90s linear infinite;
+}
+
+@keyframes symbol-slow-rotate {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes symbol-halo-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 24px rgba(46, 200, 130, 0.2))
+      drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(46, 200, 130, 0.36))
+      drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+  }
 }
 
 .milestone {
@@ -288,15 +325,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes cube-float {
-  0% {
-    transform: translate3d(-4px, 5px, 0) rotate(31deg) skew(-4deg, -4deg);
-  }
-  100% {
-    transform: translate3d(8px, -12px, 0) rotate(44deg) skew(-4deg, -4deg);
   }
 }
 
@@ -391,7 +419,7 @@
 
 @media (max-width: 640px) {
   .hero-trails {
-    transform: scale(1.15) translateX(-3%);
+    transform: scale(1.1) translateX(-2%);
   }
 
   .symbol-glow {
@@ -401,7 +429,8 @@
     height: 210px;
   }
 
-  .complexity-cube:nth-of-type(n + 10) {
+  /* menos cubos no mobile: cena respira, não cobre o texto */
+  .complexity-cube:nth-of-type(n + 7) {
     display: none;
   }
 
@@ -430,5 +459,11 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* Cena do hero estática: sem deriva, sem partículas, sem rotação/halo */
+  .symbol-hero-glow,
+  .symbol-hero-glow img {
+    animation: none !important;
   }
 }
