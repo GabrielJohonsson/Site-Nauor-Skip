@@ -275,7 +275,11 @@ export function SymbolSection() {
                 O SÍMBOLO
               </p>
             </div>
-            <p className="mt-8 max-w-xl text-xl font-semibold leading-snug text-white">
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/75">
+              Os quatro elementos externos representam estrutura, organização e controle; o losango
+              central representa inteligência, precisão e direção.
+            </p>
+            <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-white">
               O símbolo materializa a forma como a NAUOR pensa.
             </p>
           </div>
